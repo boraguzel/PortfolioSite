@@ -1,12 +1,12 @@
 :root{
-  --ground:#3a1266;
-  --surface:#4a1a80;
+  --ground:#483a63;
+  --surface:#5c4c7b;
   --ink:#fff;
-  --ink-dim:#e8dafc;
-  --ink-faint:#d0b8f2;
-  --accent:#ff5964;
+  --ink-dim:#ebe4f4;
+  --ink-faint:#d3c8e3;
+  --accent:#e2a0ac;
   --accent-soft:#fff;
-  --line:#6a3aa6;
+  --line:#77679a;
   --font-display:'Dela Gothic One',Impact,sans-serif;
   --font-body:'Instrument Sans','Segoe UI',sans-serif;
   --font-mono:'Instrument Sans','Segoe UI',sans-serif;
@@ -128,4 +128,4 @@ h1{
 /* section theme */
 .eyebrow,nav,.site-nav,.nav-inner,.work-nav,.metadata,.meta,.signature{text-transform:none!important;letter-spacing:0!important;font-size:1rem!important}
 body::before{display:none!important}
-h1{font-size:clamp(2.4rem,4.6vw,4.2rem);letter-spacing:0;line-height:1.05}.principle{font-style:normal;font-family:var(--font-body)}.artwork{background:#16071f;border:0}
+h1{font-size:clamp(2.4rem,4.6vw,4.2rem);letter-spacing:0;line-height:1.05}.principle{font-style:normal;font-family:var(--font-body)}.artwork{background:#1d1728;border:0}

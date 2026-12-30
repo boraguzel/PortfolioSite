@@ -1,6 +1,6 @@
 :root{
-  --ground:#e3d5fb;--ink:#1c0b30;--ink-dim:#3f2468;--ink-faint:#5a3d85;
-  --accent:#cf1322;--accent-soft:#5a2396;--line:#b99be6;
+  --ground:#e2dbec;--ink:#251c31;--ink-dim:#46385c;--ink-faint:#5f5077;
+  --accent:#82374a;--accent-soft:#5c4c7b;--line:#bdb0d0;
   --display:'Young Serif',Georgia,serif;
   --body:'Instrument Sans','Segoe UI',sans-serif;
   --mono:'Instrument Sans','Segoe UI',sans-serif;
@@ -21,7 +21,7 @@ h1{margin:0 0 1.2rem;font:400 clamp(2.8rem,7vw,5.5rem)/1.05 var(--display);lette
 .subtitle{margin:0 0 1.4rem;font:italic clamp(1.2rem,2vw,1.5rem)/1.4 var(--display);color:var(--accent-soft)}
 .intro{max-width:56ch;color:var(--ink-dim);margin:0 0 2rem}
 .meta{font:.74rem/1.6 var(--mono);letter-spacing:.04em;color:var(--ink-faint)}
-.language-nav{position:sticky;top:0;z-index:5;display:flex;gap:2rem;padding:1rem 0;background:#e3d5fb;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:.79rem/1.5 var(--mono)}
+.language-nav{position:sticky;top:0;z-index:5;display:flex;gap:2rem;padding:1rem 0;background:#e2dbec;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:.79rem/1.5 var(--mono)}
 .language-nav a{color:var(--ink-dim)}
 .language-nav a:hover{color:var(--accent-soft)}
 .article{max-width:72ch;padding:clamp(3rem,6vw,5.5rem) 0 4rem}
@@ -42,4 +42,4 @@ h1{margin:0 0 1.2rem;font:400 clamp(2.8rem,7vw,5.5rem)/1.05 var(--display);lette
 /* section theme */
 .eyebrow,nav,.site-nav,.nav-inner,.work-nav,.metadata,.meta,.signature{text-transform:none!important;letter-spacing:0!important;font-size:1rem!important}
 body::before{display:none!important}
-.article em,.subtitle,.closing{font-style:normal}h1{color:#3a1266}
+.article em,.subtitle,.closing{font-style:normal}h1{color:#483a63}
