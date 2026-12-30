@@ -29,27 +29,29 @@ function stage(box,data,opt){
     const ln=new T.LineSegments(lg,new T.LineBasicMaterial({color:lineC,transparent:true,opacity:.85,clippingPlanes:m.clippingPlanes}));ln.visible=false;
     const o=new T.Group();o.add(mesh,ln);root.add(o);geo.computeBoundingBox();parts.push({n:g.n,o,mesh,ln,m,flat,c0:m.color.clone(),on:1,c:geo.boundingBox.getCenter(new T.Vector3())})}
   const bb=new T.Box3().setFromObject(root),ce=bb.getCenter(new T.Vector3());root.position.copy(ce).negate();
-  const st={yaw:opt.yaw,pitch:opt.pitch,ty:opt.yaw,tp:opt.pitch,pick:null,lines:false,cut:0,tc:0,x:0,tx:0,idle:true,on:false,zoom:opt.zoom};
+  const st={yaw:opt.yaw,pitch:opt.pitch,ty:opt.yaw,tp:opt.pitch,pick:null,lines:false,cut:0,tc:0,x:0,tx:0,w:0,tw:0,h:0,th:0,idle:true,on:false,zoom:opt.zoom};
   opt.init&&opt.init({parts,root,T,bb});
   const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw()};
   const half=bb.max.x-ce.x;
   function draw(){
-    const a=cam.aspect,z=st.zoom(st,a);cam.position.set(0,0,z);cam.lookAt(0,0,0);spin.rotation.set(st.pitch,st.yaw,0,'XYZ');
+    const a=cam.aspect,z=st.zoom(st,a);cam.position.set(0,0,z);cam.lookAt(0,0,0);if(opt.roll)cam.rotateZ(opt.roll(st,a));spin.rotation.set(st.pitch,st.yaw,0,'XYZ');
     if(opt.cut){plane.normal.set(1,0,0).applyEuler(spin.rotation);plane.constant=st.cut<.004?99:mix(half*1.02,0,st.cut)}
-    opt.move&&opt.move(st,parts);
+    opt.move&&opt.move(st,parts,root,ce);
     for(const p of parts){const want=!st.pick||p.n===st.pick?1:0;p.on=calm?want:mix(p.on,want,.16);p.mesh.material=st.lines?p.flat:p.m;p.ln.visible=st.lines;p.ln.material.color.copy(lineC);if(st.lines&&st.pick){p.ln.material.color.lerp(hot,want);p.ln.material.opacity=want?1:.28}else p.ln.material.opacity=.85;
       p.m.color.copy(p.c0).lerp(paper,(1-p.on)*.72);p.m.envMapIntensity=mix(.45,1,p.on)}
     R.render(S,cam)}
-  let raf=0;const loop=()=>{raf=0;if(!st.on)return;if(st.idle&&!calm)st.ty+=.0032;const k=calm?1:.12;st.yaw=mix(st.yaw,st.ty,k);st.pitch=mix(st.pitch,st.tp,k);st.x=mix(st.x,st.tx,calm?1:.1);st.cut=mix(st.cut,st.tc,calm?1:.12);draw();raf=requestAnimationFrame(loop)};
+  const lim=opt.lim||1.3;let raf=0;const loop=()=>{raf=0;if(!st.on)return;if(st.idle&&!calm)st.ty+=.0032;const k=calm?1:.12;st.yaw=mix(st.yaw,st.ty,k);st.pitch=mix(st.pitch,st.tp,k);st.x=mix(st.x,st.tx,calm?1:.1);st.w=mix(st.w,st.tw,calm?1:.09);st.h=mix(st.h,st.th,calm?1:.05);st.cut=mix(st.cut,st.tc,calm?1:.12);draw();raf=requestAnimationFrame(loop)};
   const go=()=>{if(!raf&&st.on)raf=requestAnimationFrame(loop)};
   watch(cv,v=>{st.on=v;go()});new ResizeObserver(size).observe(cv);
   let d=null;cv.addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY];st.idle=false;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
-  cv.addEventListener('pointermove',e=>{if(!d)return;st.ty+=(e.clientX-d[0])*.009;st.tp=clamp(st.tp+(e.clientY-d[1])*.007,-1.2,1.3);d=[e.clientX,e.clientY]});for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>d=null);
-  cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-.25,0],ArrowRight:[.25,0],ArrowUp:[0,-.2],ArrowDown:[0,.2]}[e.key];if(k){e.preventDefault();st.idle=false;st.ty+=k[0];st.tp=clamp(st.tp+k[1],-1.2,1.3)}});
+  cv.addEventListener('pointermove',e=>{if(!d)return;st.ty+=(e.clientX-d[0])*.009;st.tp=clamp(st.tp+(e.clientY-d[1])*.007,-lim,lim);d=[e.clientX,e.clientY]});for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>d=null);
+  cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-.25,0],ArrowRight:[.25,0],ArrowUp:[0,-.2],ArrowDown:[0,.2]}[e.key];if(k){e.preventDefault();st.idle=false;st.ty+=k[0];st.tp=clamp(st.tp+k[1],-lim,lim)}});
   const say=$('.say',box),first=say.innerHTML;
-  $$('[data-part]',box).forEach(b=>b.onclick=()=>{const n=b.dataset.part,on=st.pick!==n;st.pick=on?n:null;$$('[data-part]',box).forEach(x=>x.setAttribute('aria-pressed',on&&x===b));say.innerHTML='';if(on){say.textContent=b.dataset.say;const v=(b.dataset.view||'').split(',').map(Number);if(v.length===2){st.idle=false;const t=Math.round((st.ty-v[0])/6.2832)*6.2832+v[0];st.ty=t;st.tp=v[1]}}else say.innerHTML=first});
+  $$('[data-part]',box).forEach(b=>b.onclick=()=>{const n=b.dataset.part,on=st.pick!==n;st.pick=on?n:null;$$('[data-part]',box).forEach(x=>x.setAttribute('aria-pressed',on&&x===b));say.innerHTML='';if(on){say.textContent=b.dataset.say;opt.focus&&opt.focus(st);const v=(b.dataset.view||'').split(',').map(Number);if(v.length===2){st.idle=false;const t=Math.round((st.ty-v[0])/6.2832)*6.2832+v[0];st.ty=t;st.tp=v[1]}}else say.innerHTML=first});
   $$('[data-mode]',box).forEach(b=>b.onclick=()=>{st.lines=b.dataset.mode==='lines';$$('[data-mode]',box).forEach(x=>x.setAttribute('aria-pressed',x===b))});
-  const r=$('input[type=range]',box);if(r){const f=()=>{st[opt.cut?'tc':'tx']=r.value/100;if(+r.value)st.idle=opt.cut?false:st.idle;if(opt.cut&&+r.value&&!r.dataset.t){r.dataset.t=1;st.ty=Math.round((st.ty-1.05)/6.2832)*6.2832+1.05;st.tp=.18}};r.oninput=f}
+  $$('[data-to]',box).forEach(b=>b.onclick=()=>{const v=b.dataset.to.split(',').map(Number);st.idle=false;st.ty=Math.round((st.ty-v[0])/6.2832)*6.2832+v[0];st.tp=v[1];if(v.length>2){st.tw=v[2];if(!v[2]){st.pick=null;st.tx=0;if(r)r.value=0;$$('[data-part]',box).forEach(x=>x.setAttribute('aria-pressed',false));say.innerHTML=first}}opt.to&&opt.to(st,box)});
+  $$('[data-heat]',box).forEach(b=>b.onclick=()=>{const on=st.th<.5;st.th=on?1:0;b.setAttribute('aria-pressed',on);if(on){st.idle=false;st.tp=.05}});
+  const r=$('input[type=range]',box);if(r){const f=()=>{opt.focus&&+r.value&&opt.focus(st);st[opt.cut?'tc':'tx']=r.value/100;if(+r.value)st.idle=opt.cut?false:st.idle;if(opt.cut&&+r.value&&!r.dataset.t){r.dataset.t=1;st.ty=Math.round((st.ty-1.05)/6.2832)*6.2832+1.05;st.tp=.18}};r.oninput=f}
   box.classList.add('live');size();return st}
 
 const twill=m=>{m.onBeforeCompile=s=>{s.vertexShader='varying vec3 vP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position;');
@@ -57,17 +59,46 @@ const twill=m=>{m.onBeforeCompile=s=>{s.vertexShader='varying vec3 vP;\n'+s.vert
 const paint=(n,T)=>{const M=(c,r,m=0,x={})=>new T.MeshPhysicalMaterial({color:c,roughness:r,metalness:m,...x});let m;
   switch(n){case'red':m=M(0x9c0a22,.34,0,{clearcoat:1,clearcoatRoughness:.06});break;case'carbon':m=twill(M(0x4a4b50,.38,.35,{clearcoat:.8,clearcoatRoughness:.15}));break;case'dark':m=M(0x1c1b1f,.5);break;
    case'visor':m=M(0x1a0730,.07,.25,{clearcoat:1,transparent:true,opacity:.93});break;case'metal':m=M(0x8b8d94,.4,.85);break;case'rubber':m=M(0x454448,.72,.05);break;case'lining':m=M(0x6f6a78,.95);break;case'mesh':m=M(0x6a6b70,.7,.4);break;
-   case'steel':m=M(0xb4bac4,.36,.95);break;case'bright':m=M(0xdfe3ea,.2,1);break;default:m=M(0x2f2d35,.55)}return m};
+   case'steel':m=M(0xb4bac4,.36,.95);break;case'bright':m=M(0xdfe3ea,.2,1);break;case'bred':m=M(0x7d1220,.36,0,{clearcoat:.7,clearcoatRoughness:.2});break;case'cyan':m=M(0x1fb9ba,.35,0,{clearcoat:.5});break;case'leather':m=M(0x3a393e,.72);break;case'weave':m=twill(M(0x5a5b61,.5,.25));break;case'bneck':m=M(0x4c4a4c,.6);break;
+   case'cwhite':m=M(0xdcdad4,.42,0,{clearcoat:.35,clearcoatRoughness:.3});break;case'cdark':m=M(0x1c1d21,.5);break;case'cseam':m=M(0x0b0b0d,.7);break;case'glass':m=M(0x05070d,.05,.3,{clearcoat:1});break;case'ablator':m=M(0x2a211c,.9);break;case'skirt':m=M(0x141417,.6);break;
+   case'slab':m=M(0xb9b6b0,.95);break;case'under':m=M(0x4a3425,.95);break;case'siding':m=M(0xb98a5c,.75);break;case'shingle':m=M(0x86302b,.85);break;case'shingle2':m=M(0xa0423a,.85);break;case'trim':m=M(0xf1ece0,.7);break;case'wglass':m=M(0x9fc4d6,.08,.2,{clearcoat:1});break;case'cy':m=M(0x6fa39c,.6);break;case'cydark':m=M(0x47736e,.65);break;case'timber':m=M(0x6a452a,.75);break;case'brace':m=M(0x7d5434,.75);break;case'deckb':m=M(0x9c7450,.85);break;case'rafter':m=M(0x7d5434,.85);break;case'iron':m=M(0x1b1b1e,.45,.8);break;
+   default:m=M(0x2f2d35,.55)}return m};
 
+const stages=window.stages={};
 const helmet=$('#helmet'),truck=$('#truck'),lib=()=>window.THREE?Promise.resolve():load('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js');
 const fail=b=>()=>b.classList.add('flatpic');
 if(helmet)near(helmet,()=>lib().then(()=>load(here+'cad-helmet.js')).then(()=>{stages.helmet=stage(helmet,window.CAD_HELMET,{room:0x2b2436,paper:'#241d2e',line:'#d9cdea',hot:'#ff8a95',yaw:-.62,pitch:.16,cut:true,mat:paint,zoom:(s,a)=>a<1?2.9/Math.max(a,.72):2.5})}).catch(fail(helmet)));
-if(truck)near(truck,()=>lib().then(()=>load(here+'cad-truck.js')).then(()=>{const K=[-.215,.977],V={plate:[-.46,0],pivot:[-.27,0],bushlo:[-.2,0],bushup:[.24,0],cup:[.38,0],nut:[.52,0],wheel:[0,-.32],bearing1:[0,-.56],bearing2:[0,-.15],washer:[0,-.06]};
-  stages.truck=stage(truck,window.CAD_TRUCK,{room:0xb9b0c6,paper:'#e2dbec',line:'#3a2f4d',hot:'#6d0f1f',yaw:-.72,pitch:.42,mat:paint,zoom:(s,a)=>(a<1?3.1/Math.max(a,.72):2.65)*mix(1,1.55,s.x),
-  init({parts,root}){for(const p of parts)if(p.n.startsWith('bearing'))p.n='bearing',p.v=V[p.c.z<.09?'bearing1':'bearing2'];else p.v=V[p.n]||[0,0];
-    const zc=(.005234164+.08976584)/window.CAD_TRUCK.sc;for(const p of parts.slice())if(['wheel','bearing','washer'].includes(p.n)){const o=p.o.clone();const g=new THREE.Group();o.scale.z=-1;o.position.z=2*zc;g.add(o);root.add(g);const q={...p,o:g,mesh:o.children[0],ln:o.children[1],v:[p.v[0],-p.v[1]]};parts.push(q)}},
-  move(s,parts){const x=ease(clamp(s.x));for(const p of parts)p.o.position.set(K[0]*p.v[0]*x,K[1]*p.v[0]*x,p.v[1]*x)}})}).catch(fail(truck)));
-const stages=window.stages={};
+// the deck, rebuilt from the two flat renders: outline, kicks, a little concave, and both printed sides
+function deck(T,sc){const L=780,W=200,TH=11,R=100,f=x=>{const a=Math.max(0,Math.abs(x)-268);return-(a<45?a*a/210:45*45/210+(a-45)*45/105)},y=(x,z)=>f(x)-5*Math.pow(Math.abs(z)/R,2.4),hw=x=>{const a=Math.max(0,Math.abs(x)-290);return Math.sqrt(Math.max(0,R*R-a*a))};
+  const nx=130,nz=18,k=1/1000/sc,P=[[],[]],U=[[],[]],I=[[],[]],id=(i,j)=>i*(nz+1)+j;
+  for(let i=0;i<=nx;i++){const t=i/nx*2-1,x=Math.sign(t)*(1-Math.pow(1-Math.abs(t),1.6))*390,h=hw(x);for(let j=0;j<=nz;j++){const z=h*(j/nz*2-1),v=y(x,z);P[0].push(x*k,v*k,z*k);P[1].push(x*k,(v-TH)*k,z*k);U[0].push(x/L+.5,1-(z/W+.5));U[1].push(x/L+.5,z/W+.5);if(i<nx&&j<nz){const a=id(i,j),b=id(i+1,j),c=id(i+1,j+1),d=id(i,j+1);I[0].push(a,c,b,a,d,c);I[1].push(a,b,c,a,c,d)}}}
+  const g=new T.Group(),mats=[],tl=new T.TextureLoader(),im=here.replace(/js\/$/,'images/cad/');
+  ['deck-under','deck-grip'].forEach((n,q)=>{const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P[q],3));G.setAttribute('uv',new T.Float32BufferAttribute(U[q],2));G.setIndex(I[q]);G.computeVertexNormals();const t=tl.load(im+n+'.webp');t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const m=new T.MeshPhysicalMaterial({map:t,color:q?0xffffff:0x9a8f8c,roughness:q?.95:.6,clearcoat:q?0:.25,transparent:true});m.envMapIntensity=q?.55:.8;mats.push(m);g.add(new T.Mesh(G,m))});
+  const ring=[];for(let i=0;i<=nx;i++)ring.push(id(i,0));for(let i=nx;i>=0;i--)ring.push(id(i,nz));const p=[],ix=[];ring.forEach((a,i)=>{for(const q of[0,1])p.push(P[q][a*3],P[q][a*3+1],P[q][a*3+2]);const b=(i+1)%ring.length;ix.push(i*2,b*2,b*2+1,i*2,b*2+1,i*2+1)});
+  const E=new T.BufferGeometry();E.setAttribute('position',new T.Float32BufferAttribute(p,3));E.setIndex(ix);E.computeVertexNormals();const em=new T.MeshStandardMaterial({color:0xa9784a,roughness:.6,side:T.DoubleSide,transparent:true});mats.push(em);g.add(new T.Mesh(E,em));
+  const bm=new T.MeshStandardMaterial({color:0xe8e8ea,roughness:.25,metalness:1,transparent:true});mats.push(bm);const bg=new T.SphereGeometry(4.6*k,16,8,0,6.2832,Math.PI*.5,Math.PI*.5);bg.scale(1,.3,1);for(const s of[-212.5,212.5])for(const a of[-27.5,27.5])for(const b of[-20,20]){const m=new T.Mesh(bg,bm);m.position.set((s+a)*k,(y(s+a,b)-TH)*k,b*k);g.add(m)}
+  return{g,mats}}
+if(truck)near(truck,()=>lib().then(()=>load(here+'cad-truck.js')).then(()=>{const D=window.CAD_TRUCK,K=[-.215,.977],V={plate:[-.46,0],pivot:[-.27,0],bushlo:[-.2,0],bushup:[.24,0],cup:[.38,0],nut:[.52,0],wheel:[0,-.32],bearing1:[0,-.56],bearing2:[0,-.15],washer:[0,-.06]};
+  let extra,mats,twin=[],mid;const kC=(x,y,z)=>new THREE.Vector3((x/1000-D.lo[0])/D.sc,(y/1000-D.lo[1])/D.sc,(z/1000-D.lo[2])/D.sc);
+  const st=stages.truck=stage(truck,D,{room:0xb9b0c6,paper:'#e2dbec',line:'#3a2f4d',hot:'#6d0f1f',yaw:-.3,pitch:.95,lim:1.5,mat:paint,roll:(s,a)=>(1-ease(clamp(s.w)))*(a<1.25?.62:.4),zoom:(s,a)=>mix(a<1?8.9:8.7,(a<1?3.1/Math.max(a,.72):2.65)*mix(1,1.55,s.x),ease(clamp(s.w))),
+  focus:s=>{if(!s.tw){s.tw=1;s.ty=-.72;s.tp=.42;$$('[data-to]',truck).forEach(x=>x.setAttribute('aria-pressed',x.dataset.to.endsWith(',1')))}},to:(s,b)=>$$('[data-to]',b).forEach(x=>x.setAttribute('aria-pressed',+x.dataset.to.split(',')[2]===s.tw&&(s.tw===1||+x.dataset.to.split(',')[1]===s.tp))),
+  init({parts,root,T}){for(const p of parts)if(p.n.startsWith('bearing'))p.n='bearing',p.v=V[p.c.z<.09?'bearing1':'bearing2'];else p.v=V[p.n]||[0,0];
+    const zc=(.005234164+.08976584)/D.sc;for(const p of parts.slice())if(['wheel','bearing','washer'].includes(p.n)){const o=p.o.clone();const g=new THREE.Group();o.scale.z=-1;o.position.z=2*zc;g.add(o);root.add(g);const q={...p,o:g,mesh:o.children[0],ln:o.children[1],v:[p.v[0],-p.v[1]]};parts.push(q)}
+    mid=kC(-18.2+212.5,-4.9,5.234);extra=new T.Group();const d=deck(T,D.sc);mats=d.mats;d.g.position.copy(mid);extra.add(d.g);const h=new T.Group();h.position.copy(mid);h.rotation.y=Math.PI;const inn=new T.Group();inn.position.copy(mid).negate();h.add(inn);for(const p of parts){const o=p.o.clone();const ms=o.children[0].isMesh?o:o.children[0],m=ms.children[0];m.material=p.m.clone();m.material.transparent=true;m.material.color.copy(p.c0);mats.push(m.material);ms.children[1].visible=false;inn.add(o)}extra.add(h);root.add(extra)},
+  move(s,parts,root,ce){const x=ease(clamp(s.x)),w=ease(clamp(s.w));for(const p of parts)p.o.position.set(K[0]*p.v[0]*x,K[1]*p.v[0]*x,p.v[1]*x);root.position.set(-mix(mid.x,ce.x,w),-mix(mid.y,ce.y,w),-mix(mid.z,ce.z,w));extra.visible=w<.97;for(const m of mats)m.opacity=1-w}})}).catch(e=>{console.warn(e);fail(truck)()}));
+const part3d=(id,file,go)=>{const b=$(id);b&&near(b,()=>lib().then(()=>load(here+file)).then(()=>go(b)).catch(e=>{console.warn(e);fail(b)()}))};
+part3d('#bottle','cad-bottle.js',b=>stages.bottle=stage(b,window.CAD_BOTTLE,{room:0x5a2a34,paper:'#6d0f1f',line:'#ffe3e3',hot:'#4fe3e2',yaw:-2.2,pitch:.14,cut:true,mat:paint,zoom:(s,a)=>a<1?2.75/Math.max(a,.86):2.7}));
+part3d('#capsule','cad-capsule.js',b=>{const u={value:0},tm={value:0};let plume;const warm=(n,T)=>{const m=paint(n,T);m.onBeforeCompile=s=>{s.uniforms.uH=u;s.uniforms.uT=tm;s.vertexShader='varying vec3 vQ;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvQ=position;');
+    s.fragmentShader='varying vec3 vQ;uniform float uH,uT;\n'+s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nfloat q=pow(1.-smoothstep(0.,.3,vQ.y),2.2)*uH*(.86+.14*sin(uT*9.+vQ.x*30.+vQ.y*50.));totalEmissiveRadiance+=mix(vec3(1.,.12,.02),vec3(1.,.75,.42),q)*q*2.6;')};return m};
+  const U={nose:[0,.34,0],shield:[0,-.3,0],hatch:[0,0,.0],windows:[0,0,0],jets:[0,0,0],pods:[0,-.0,0],hull:[0,0,0]};
+  stages.capsule=stage(b,window.CAD_CAPSULE,{room:0x1a2036,paper:'#0b0e1c',line:'#c9d6ff',hot:'#ff8a95',yaw:-.5,pitch:.2,mat:warm,zoom:(s,a)=>(a<1?3.1/Math.max(a,.86):2.75)*mix(1,1.42,s.x),
+  init({root,T}){const pts=[[0,-.05],[.2,-.045],[.36,-.02],[.45,.03],[.5,.12],[.53,.28],[.55,.55],[.57,1.0],[.6,1.7]].map(p=>new T.Vector2(...p)),g=new T.LatheGeometry(new T.SplineCurve(pts).getPoints(50),72);plume=new T.Mesh(g,new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,uniforms:{uH:u,uT:tm},vertexShader:'varying vec3 p,n,v;void main(){p=position;n=normalMatrix*normal;vec4 m=modelViewMatrix*vec4(position,1.);v=-m.xyz;gl_Position=projectionMatrix*m;}',
+    fragmentShader:'varying vec3 p,n,v;uniform float uH,uT;float h(vec2 a){return fract(sin(dot(a,vec2(127.1,311.7)))*43758.5);}float o(vec2 a){vec2 i=floor(a),f=fract(a);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}void main(){float a=atan(p.z,p.x),e=1.-abs(dot(normalize(n),normalize(v)));float s=o(vec2(a*9.,p.y*3.-uT*4.))*.6+o(vec2(a*22.,p.y*6.-uT*7.))*.4;float k=pow(e,1.6)*(1.-smoothstep(-.05,1.6,p.y))*(.35+s)*uH;gl_FragColor=vec4(mix(vec3(1.,.16,.05),vec3(1.,.72,.4),k)*1.5,clamp(k,0.,1.));}'}));
+    const c=new T.Box3().setFromObject(root.children[0]);plume.position.set(.4119,0,.4119);root.add(plume)},
+  move(s,parts){u.value=s.h;tm.value=performance.now()/1000;const x=ease(clamp(s.x));plume.visible=s.h>.01&&s.x<.02;for(const p of parts){const v=U[p.n];if(v)p.o.position.set(0,v[1]*x,0)}}});
+  const r=$('input[type=range]',b),h=$('[data-heat]',b);r.addEventListener('input',()=>{if(+r.value){stages.capsule.th=0;h.setAttribute('aria-pressed',false)}});h.addEventListener('click',()=>{if(stages.capsule.th){r.value=0;stages.capsule.tx=0}})});
+part3d('#house','cad-house.js',b=>{const U={shingles:.62,roof:.36,glazing:0,door:0},F={porch:.2,door:.34};stages.house=stage(b,window.CAD_HOUSE,{room:0x51658f,paper:'#17305a',line:'#dbe8ff',hot:'#ffb3a7',yaw:-.62,pitch:.24,mat:(n,T)=>{const m=paint(n==='glass'?'wglass':n,T);m.color.multiplyScalar(.62);return m},zoom:(s,a)=>(a<1?3.5/Math.max(a,.9):3.25)*mix(1,1.3,s.x),
+  move(s,parts){const x=ease(clamp(s.x));for(const p of parts)p.o.position.set(p.n==='glazing'?0:0,(U[p.n]||0)*x-.12*x,(F[p.n]||0)*x)}})});
 
 /* ================= flow pieces ================= */
 const hot=(v)=>{ // still green -> mint -> cream -> rose
