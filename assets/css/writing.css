@@ -1,9 +1,9 @@
 :root{
-  --ground:#14110d;--ink:#ece3d4;--ink-dim:#b3a691;--ink-faint:#827563;
-  --accent:#c98a3e;--accent-soft:#e3b579;--line:#372e22;
-  --display:'Fraunces','Iowan Old Style',Georgia,serif;
-  --body:'IBM Plex Sans',system-ui,sans-serif;
-  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --ground:#e3d5fb;--ink:#1c0b30;--ink-dim:#3f2468;--ink-faint:#5a3d85;
+  --accent:#cf1322;--accent-soft:#5a2396;--line:#b99be6;
+  --display:'Young Serif',Georgia,serif;
+  --body:'Instrument Sans','Segoe UI',sans-serif;
+  --mono:'Instrument Sans','Segoe UI',sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:7rem}
@@ -21,7 +21,7 @@ h1{margin:0 0 1.2rem;font:400 clamp(2.8rem,7vw,5.5rem)/1.05 var(--display);lette
 .subtitle{margin:0 0 1.4rem;font:italic clamp(1.2rem,2vw,1.5rem)/1.4 var(--display);color:var(--accent-soft)}
 .intro{max-width:56ch;color:var(--ink-dim);margin:0 0 2rem}
 .meta{font:.74rem/1.6 var(--mono);letter-spacing:.04em;color:var(--ink-faint)}
-.language-nav{position:sticky;top:0;z-index:5;display:flex;gap:2rem;padding:1rem 0;background:rgba(20,17,13,.96);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:.79rem/1.5 var(--mono)}
+.language-nav{position:sticky;top:0;z-index:5;display:flex;gap:2rem;padding:1rem 0;background:#e3d5fb;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:.79rem/1.5 var(--mono)}
 .language-nav a{color:var(--ink-dim)}
 .language-nav a:hover{color:var(--accent-soft)}
 .article{max-width:72ch;padding:clamp(3rem,6vw,5.5rem) 0 4rem}
@@ -38,3 +38,8 @@ h1{margin:0 0 1.2rem;font:400 clamp(2.8rem,7vw,5.5rem)/1.05 var(--display);lette
 .footer a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 @media(max-width:600px){.language-nav{gap:1.1rem}.article{padding:3rem 0}.masthead{padding-top:3.5rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* section theme */
+.eyebrow,nav,.site-nav,.nav-inner,.work-nav,.metadata,.meta,.signature{text-transform:none!important;letter-spacing:0!important;font-size:1rem!important}
+body::before{display:none!important}
+.article em,.subtitle,.closing{font-style:normal}h1{color:#3a1266}

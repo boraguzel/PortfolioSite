@@ -114,7 +114,7 @@ if (!painting) {
   const number = String(index + 1).padStart(2, '0');
   const previous = paintings[(index - 1 + paintings.length) % paintings.length];
   const next = paintings[(index + 1) % paintings.length];
-  document.title = `${painting.title} | Bora Guzel`;
+  document.title = `${painting.title} | Bora Güzel`;
   document.querySelector('[data-work-number]').textContent = `Paintings · ${number}`;
   document.querySelector('#painting-root').innerHTML = `
     <figure class="artwork">

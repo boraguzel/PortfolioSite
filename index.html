@@ -3,850 +3,185 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bora Guzel | Studio</title>
-
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<title>Bora Güzel | Studio</title>
+<meta name="description" content="Paintings, writing, CAD and engineering by Bora Güzel in Vancouver, BC.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Barlow+Condensed:ital,wght@1,800&family=Dela+Gothic+One&family=Instrument+Sans:wght@400;600&family=Young+Serif&display=swap">
 <style>
-  :root{
-    --ground:#14110d;
-    --surface:#1d1812;
-    --surface-2:#241d15;
-    --ink:#ece3d4;
-    --ink-dim:#a99c88;
-    --ink-faint:#6e6455;
-    --accent:#c98a3e;
-    --accent-soft:#e3b579;
-    --accent-deep:#8b4f26;
-    --line:#372e22;
-    --line-soft:#2a2319;
-    --font-display:'Fraunces', 'Iowan Old Style', ui-serif, Georgia, serif;
-    --font-body:'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-mono:'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-  }
+/* Scarlet and racing green are near-opposites, so they never touch: purple sits between them.
+   Each section is one flat colour with its own typeface. The diagonal cuts come from the paintings. */
+:root{--scarlet:#cf1322;--deep:#8e0a1c;--purple:#3a1266;--violet:#5a2396;--lilac:#e3d5fb;--green:#00392a;--field:#0b5a41;--chalk:#fbf9fd;--ink:#1c0b30;--cut:clamp(36px,7vw,110px);--gut:max(20px,5vw)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:40px}
+body{margin:0;font:18px/1.55 "Instrument Sans","Segoe UI",sans-serif;color:var(--ink);background:var(--scarlet);overflow-x:clip}
+h1,h2,h3,p,figure{margin:0}a{color:inherit}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+section,footer{position:relative;padding:calc(var(--cut) + clamp(48px,7vw,100px)) var(--gut) calc(var(--cut) + clamp(56px,7vw,100px));margin-top:calc(-1*var(--cut))}
+section>*,footer>*{max-width:1240px;margin-inline:auto}
+.up{clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%)}.down{clip-path:polygon(0 0,100% var(--cut),100% 100%,0 100%)}
+h2{font-size:clamp(44px,8vw,104px);line-height:.98}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,3.4vw,48px) clamp(16px,2.2vw,32px)}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}
+@media(max-width:760px){.grid>*{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
+/* bar */
+#bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);padding:10px var(--gut);background:var(--scarlet);color:#fff;font-weight:600;font-size:16px;transition:background .35s,color .35s;overflow-x:auto}
+#bar a{text-decoration:none;padding:7px 0;flex:none}#bar a:first-child{margin-right:auto;font:400 19px/1 "Dela Gothic One",sans-serif}
+#bar a:not(:first-child):hover,#bar .on{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+#bar[data-s=art]{background:var(--purple)}#bar[data-s=writings]{background:var(--lilac);color:var(--ink)}#bar[data-s=portfolio]{background:var(--chalk);color:var(--ink)}#bar[data-s=projects]{background:var(--green)}
 
-  body{
-    margin:0;
-    background:var(--ground);
-    color:var(--ink);
-    font-family:var(--font-body);
-    font-size:1.0625rem;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    position:relative;
-    overflow-x:hidden;
-  }
+/* hero: scarlet, sliced like a canvas */
+#top{margin:0;min-height:min(100svh,940px);display:grid;align-items:center;color:#fff;padding-top:96px;
+ background:linear-gradient(118deg,transparent 57%,var(--deep) 57% 69%,transparent 69%),linear-gradient(118deg,transparent 78%,var(--purple) 78% 90%,var(--deep) 90%),var(--scarlet)}
+#top>div{width:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px 40px;align-items:center}
+h1{font:400 clamp(64px,13.2vw,190px)/.86 "Dela Gothic One",Impact,sans-serif;letter-spacing:-.02em;margin-left:-.04em}
+#top p{font-size:clamp(20px,2.2vw,27px);line-height:1.35;max-width:23em;margin-top:32px}
+.portal{display:block;width:min(430px,82vw);margin:auto;text-align:center;text-decoration:none;color:#fff}
+.portal canvas{display:block;width:100%;aspect-ratio:1;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+.portal:hover canvas,.portal:focus-visible canvas{transform:scale(1.05) rotate(-2deg)}
+.portal b{display:inline-block;background:#fff;color:var(--deep);font:400 21px/1 "Dela Gothic One",sans-serif;padding:15px 22px;margin-top:4px;transition:background .2s,color .2s}
+.portal:hover b{background:var(--ink);color:#fff}.portal span{display:block;margin-top:10px}
+#portal-dive{position:fixed;inset:0;width:100%;height:100%;z-index:100}
+@media(max-width:860px){#top>div{grid-template-columns:1fr}#top{min-height:0;background:linear-gradient(160deg,transparent 46%,var(--deep) 46% 60%,transparent 60%),linear-gradient(160deg,transparent 74%,var(--purple) 74%),var(--scarlet)}.portal{margin-top:20px}#bar a:not(:first-child){font-size:16px}}
+@media(max-width:560px){#bar{justify-content:space-between;gap:10px}#bar a:first-child{display:none}#bar a:not(:first-child){font-size:15px}}
 
-  /* lamp-glow vignette, fixed atmosphere */
-  body::before{
-    content:"";
-    position:fixed;
-    inset:0;
-    z-index:0;
-    pointer-events:none;
-    background:
-      radial-gradient(60% 45% at 50% -6%, rgba(201,138,62,0.16), transparent 70%),
-      radial-gradient(90% 60% at 50% 110%, rgba(0,0,0,0.55), transparent 60%);
-  }
+/* paintings: a purple room, hung close */
+#art{background:linear-gradient(180deg,var(--violet),var(--purple) 46%);color:#fff}
+#art h2,footer h2{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400}
+#art .grid{margin-top:clamp(32px,5vw,64px)}#art .grid a{text-decoration:none;display:block}
+#art img{width:100%;height:auto;background:#12041f;border:clamp(5px,.7vw,9px) solid #16071f;box-shadow:0 3px 0 #0c0214,0 26px 34px -14px rgba(10,0,24,.75);transition:transform .35s}
+#art a:hover img{transform:translateY(-6px) rotate(-.6deg)}#art b{display:block;margin-top:16px;font-size:19px;line-height:1.25}#art a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}#art span{color:#d9c5f7;font-size:16px}
 
-  h1,h2,h3{font-family:var(--font-display); color:var(--ink); text-wrap:balance; margin:0;}
-  p{margin:0;}
-  a{color:inherit; text-decoration:none;}
-  ul{list-style:none; margin:0; padding:0;}
-  img,svg{max-width:100%; display:block;}
+/* writings: a quiet page */
+#writings{background:var(--lilac)}
+#writings h2{font-family:"Young Serif",Georgia,serif;font-weight:400;color:var(--purple)}
+#writings .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,96px);margin-top:clamp(32px,5vw,64px)}
+#writings a{text-decoration:none;display:block}#writings h3{font:400 clamp(28px,3vw,40px)/1.15 "Young Serif",Georgia,serif;margin-bottom:14px}
+#writings q{display:block;quotes:none;font:400 clamp(20px,1.8vw,24px)/1.55 "Young Serif",Georgia,serif;color:#4a2b78;margin-bottom:22px}
+#writings a:hover h3{color:var(--scarlet)}#writings small{font-size:16px}#writings u{font-weight:600;text-underline-offset:4px;text-decoration-thickness:2px}
+@media(max-width:760px){#writings .two{grid-template-columns:1fr}}
 
-  .wrap{
-    position:relative;
-    z-index:1;
-    max-width:1120px;
-    margin:0 auto;
-    padding:0 clamp(1.25rem, 4vw, 3rem);
-  }
+/* CAD: objects on a white bench, race-number lettering */
+#portfolio{background:var(--chalk)}
+#portfolio h2,#portfolio h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-style:italic;font-weight:800}
+#portfolio h2{color:var(--scarlet);font-size:clamp(60px,12vw,170px);line-height:.85}
+#portfolio .grid{margin-top:clamp(32px,4vw,56px)}
+#portfolio figure{display:flex;flex-direction:column}#portfolio figure div{flex:1;overflow:hidden;clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%);background:#17131c}
+#portfolio .s7 div{height:clamp(240px,36vw,470px);flex:none}#portfolio .s5 div{height:clamp(240px,36vw,470px);flex:none}
+#portfolio img{width:100%;height:100%;object-fit:cover;transition:transform .5s}#portfolio .bungalow img{object-fit:contain;background:#212830}#portfolio .bottle img{object-position:50% 45%}
+#portfolio figure:hover img{transform:scale(1.03)}#portfolio h3{font-size:clamp(32px,3.2vw,44px);line-height:1;margin:16px 0 4px}#portfolio i{font-style:normal;font-weight:600;color:#a50f1f}
 
-  .eyebrow{
-    font-family:var(--font-mono);
-    font-size:0.72rem;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:var(--accent-soft);
-  }
+/* engineering: racing green, white line */
+#projects{background:var(--green);color:#fff}
+#projects h2,#projects h3,#projects dd{font-family:"B612",Verdana,sans-serif;font-weight:700;letter-spacing:-.02em}
+#projects h2{font-size:clamp(38px,7vw,88px)}
+.lap{width:100%;height:auto;display:block;margin:clamp(16px,3vw,40px) auto 0;overflow:visible}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,80px);align-items:center;text-decoration:none;padding-block:clamp(32px,4.5vw,64px)}
+.job h3{font-size:clamp(27px,3vw,42px);line-height:1.12;margin-bottom:14px}.job:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.job p{color:#d3e8df;max-width:34em}.job img{width:100%;height:clamp(230px,30vw,390px);object-fit:cover}.job:nth-of-type(even) .pic{order:2}
+.job dl{display:flex;flex-wrap:wrap;gap:12px 36px;margin:24px 0 0}.job dd{margin:0;font-size:clamp(24px,2.2vw,32px);line-height:1.1}.job dt{font-size:16px;color:#d3e8df}.job dl div{display:flex;flex-direction:column-reverse}
+.first{padding-top:20px;grid-template-columns:1.2fr .8fr}.first dl{margin:0;justify-content:flex-start}
+@media(max-width:760px){.job,.first{grid-template-columns:1fr}.job:nth-of-type(even) .pic{order:0}}
 
-  /* ---------- nav ---------- */
-  nav.site-nav{
-    position:fixed;
-    top:0; left:0; right:0;
-    z-index:20;
-    background:rgba(20,17,13,0.82);
-    backdrop-filter:blur(10px);
-    -webkit-backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line-soft);
-  }
-  .nav-inner{
-    max-width:1120px;
-    margin:0 auto;
-    padding:0 clamp(1.25rem, 4vw, 3rem);
-    height:60px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-  }
-  .nav-name{
-    font-family:var(--font-display);
-    font-size:1.05rem;
-    letter-spacing:0.01em;
-    display:flex;
-    align-items:center;
-    gap:.55rem;
-  }
-  .nav-mark{
-    height:22px;
-    width:auto;
-    display:block;
-  }
-  .nav-links{
-    display:flex;
-    gap:clamp(1rem, 2.4vw, 2rem);
-    font-family:var(--font-mono);
-    font-size:0.72rem;
-    letter-spacing:0.11em;
-    text-transform:uppercase;
-  }
-  .nav-links a{
-    color:var(--ink-dim);
-    position:relative;
-    padding-bottom:4px;
-    transition:color .2s ease;
-  }
-  .nav-links a::after{
-    content:"";
-    position:absolute; left:0; right:100%; bottom:0;
-    height:1px;
-    background:var(--accent);
-    transition:right .25s ease;
-  }
-  .nav-links a:hover, .nav-links a.is-active{ color:var(--ink); }
-  .nav-links a:hover::after, .nav-links a.is-active::after{ right:0; }
-
-  /* ---------- hero ---------- */
-  header.hero{
-    position:relative;
-    padding:calc(60px + 4rem) 0 5rem;
-    min-height:68vh;
-    display:flex;
-    align-items:center;
-  }
-  .hero-inner{ max-width:1120px; }
-  .hero-inner .eyebrow{ margin-bottom:1.4rem; opacity:0; animation:rise .7s ease forwards; }
-  .hero-title{
-    font-size:clamp(2.6rem, 4.5vw, 4rem);
-    font-weight:400;
-    line-height:1.06;
-    letter-spacing:-0.01em;
-    opacity:0; animation:rise .8s ease .1s forwards;
-  }
-  .hero-title em{ font-style:italic; font-weight:400; color:var(--accent-soft); }
-  .hero-sub{
-    margin-top:1.6rem;
-    max-width:52ch;
-    color:var(--ink-dim);
-    font-size:1.08rem;
-    opacity:0; animation:rise .8s ease .22s forwards;
-  }
-  .hero-meta{
-    margin-top:2.5rem;
-    display:flex;
-    gap:2rem;
-    flex-wrap:wrap;
-    font-family:var(--font-mono);
-    font-size:0.78rem;
-    color:var(--ink-faint);
-    opacity:0; animation:rise .8s ease .34s forwards;
-  }
-  .hero-meta strong{ color:var(--ink-dim); font-weight:500; }
-
-  @keyframes rise{
-    from{ opacity:0; transform:translateY(14px); }
-    to{ opacity:1; transform:translateY(0); }
-  }
-  @media (prefers-reduced-motion:reduce){
-    .hero-inner .eyebrow, .hero-title, .hero-sub, .hero-meta{
-      opacity:1; animation:none; transform:none;
-    }
-  }
-
-  .scroll-cue{
-    position:absolute;
-    left:clamp(1.25rem, 4vw, 3rem);
-    bottom:2.4rem;
-    display:flex;
-    align-items:center;
-    gap:.6rem;
-    font-family:var(--font-mono);
-    font-size:0.68rem;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:var(--ink-faint);
-  }
-  .scroll-cue .line{
-    width:1px; height:34px;
-    background:linear-gradient(var(--accent), transparent);
-  }
-
-  /* ---------- sections ---------- */
-  section{
-    position:relative;
-    padding:6.5rem 0;
-    border-top:1px solid var(--line-soft);
-  }
-  .section-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-end;
-    gap:2rem;
-    margin-bottom:3.2rem;
-    flex-wrap:wrap;
-  }
-  .section-head h2{
-    font-size:clamp(1.9rem, 3.4vw, 2.6rem);
-    font-weight:400;
-  }
-  .section-head .section-note{
-    max-width:34ch;
-    color:var(--ink-dim);
-    font-size:0.94rem;
-    padding-bottom:.3rem;
-  }
-  .section-index{
-    font-family:var(--font-mono);
-    font-size:0.72rem;
-    color:var(--ink-faint);
-    letter-spacing:0.08em;
-  }
-
-  /* ---------- art gallery ---------- */
-  .gallery{
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));
-    gap:2.4rem 2rem;
-    align-items:start;
-  }
-  .plate figure{
-    border-radius:2px;
-    position:relative;
-    overflow:hidden;
-    border:1px solid var(--line);
-    box-shadow:0 18px 34px -22px rgba(0,0,0,0.6);
-    background:#0c0a08;
-    margin:0;
-  }
-  .plate{ position:relative; }
-  .plate-link{ position:absolute; inset:0; z-index:2; }
-  .plate figure img{
-    width:100%;
-    height:auto;
-    display:block;
-    transition:transform .5s cubic-bezier(.2,.7,.3,1);
-  }
-  .plate:hover figure img{ transform:scale(1.035); }
-  .plate figcaption{
-    margin-top:1.1rem;
-  }
-  .plate .plate-title{ font-size:1rem; color:var(--ink); font-family:var(--font-display); }
-  .plate .plate-title .plate-no{
-    font-family:var(--font-mono);
-    color:var(--accent-soft);
-    font-size:0.72rem;
-    margin-right:.6rem;
-  }
-
-  /* ---------- ledger (projects) ---------- */
-  .ledger-row{
-    display:grid;
-    grid-template-columns:2.6rem minmax(0,1fr) auto;
-    gap:1.5rem;
-    align-items:start;
-    padding:1.6rem 0;
-    border-top:1px solid var(--line-soft);
-    transition:background-color .2s ease;
-  }
-  .ledger-row:last-child{ border-bottom:1px solid var(--line-soft); }
-  .ledger-row:hover{ background:linear-gradient(90deg, var(--surface), transparent); }
-  .ledger-no{
-    font-family:var(--font-mono);
-    font-size:0.82rem;
-    color:var(--ink-faint);
-    padding-top:.2rem;
-  }
-  .ledger-row:hover .ledger-no{ color:var(--accent); }
-  .ledger-title{
-    font-family:var(--font-display);
-    font-size:1.28rem;
-    font-weight:400;
-    display:flex;
-    align-items:baseline;
-    gap:.6rem;
-  }
-  .ledger-title .arrow{
-    font-family:var(--font-mono);
-    color:var(--accent);
-    opacity:0;
-    transform:translateX(-4px);
-    transition:all .2s ease;
-  }
-  .ledger-row:hover .ledger-title .arrow{ opacity:1; transform:translateX(0); }
-  .ledger-desc{
-    margin-top:.5rem;
-    color:var(--ink-dim);
-    font-size:0.96rem;
-    max-width:56ch;
-  }
-  .ledger-tags{
-    margin-top:.9rem;
-    font-family:var(--font-mono);
-    font-size:0.72rem;
-    color:var(--ink-faint);
-    letter-spacing:0.03em;
-  }
-  .ledger-year{
-    font-family:var(--font-mono);
-    font-size:0.82rem;
-    color:var(--ink-faint);
-    text-align:right;
-    padding-top:.2rem;
-    white-space:nowrap;
-  }
-
-  /* ---------- portfolio cards ---------- */
-  .case-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
-    gap:1.5rem;
-  }
-  .case-card{
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:3px;
-    overflow:hidden;
-    display:flex;
-    flex-direction:column;
-    transition:border-color .25s ease, transform .25s ease;
-  }
-  .case-card:hover{ border-color:var(--accent-deep); transform:translateY(-3px); }
-  .case-thumb{
-    aspect-ratio:4/3;
-    overflow:hidden;
-    background:#0c0a08;
-  }
-  .case-thumb img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    display:block;
-    transition:transform .6s cubic-bezier(.2,.7,.3,1);
-  }
-  .case-card:hover .case-thumb img{ transform:scale(1.045); }
-  .case-body{
-    padding:1.6rem 1.75rem 1.85rem;
-    display:flex;
-    flex-direction:column;
-    gap:1.1rem;
-    flex:1;
-  }
-  .case-meta{
-    font-family:var(--font-mono);
-    font-size:0.7rem;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    color:var(--accent-soft);
-    display:flex;
-    gap:.7rem;
-    flex-wrap:wrap;
-  }
-  .case-meta span:not(:last-child)::after{ content:"·"; margin-left:.7rem; color:var(--ink-faint); }
-  .case-card h3{ font-size:1.4rem; font-weight:400; }
-  .case-card p{ color:var(--ink-dim); font-size:0.95rem; }
-  .case-link{
-    margin-top:auto;
-    font-family:var(--font-mono);
-    font-size:0.76rem;
-    letter-spacing:0.05em;
-    color:var(--ink);
-    display:inline-flex;
-    align-items:center;
-    gap:.4rem;
-  }
-  .case-link .arrow{ color:var(--accent); transition:transform .2s ease; }
-  .case-card:hover .case-link .arrow{ transform:translateX(3px); }
-
-  /* ---------- featured engineering case ---------- */
-  .engineering-list{
-    display:grid;
-    gap:1.35rem;
-  }
-  .engineering-feature{
-    display:grid;
-    grid-template-columns:minmax(0,1.18fr) minmax(300px,.82fr);
-    min-height:410px;
-    overflow:hidden;
-    background:var(--surface);
-    border:1px solid var(--line);
-    transition:border-color .25s ease, transform .25s ease;
-  }
-  .engineering-feature:hover{
-    border-color:var(--accent-deep);
-    transform:translateY(-3px);
-  }
-  .engineering-preview{
-    position:relative;
-    display:grid;
-    place-items:center;
-    min-height:410px;
-    padding:clamp(1.5rem,4vw,3.5rem);
-    overflow:hidden;
-    background:#090807;
-    border-right:1px solid var(--line);
-  }
-  .engineering-preview::before{
-    content:attr(data-label);
-    position:absolute;
-    top:1.25rem;
-    left:1.25rem;
-    color:var(--ink-faint);
-    font-family:var(--font-mono);
-    font-size:.64rem;
-    letter-spacing:.12em;
-  }
-  .engineering-preview img{
-    width:100%;
-    transition:transform .55s cubic-bezier(.2,.7,.3,1);
-  }
-  .engineering-feature:hover .engineering-preview img{ transform:scale(1.035); }
-  .engineering-copy{
-    padding:clamp(2rem,4vw,3.4rem);
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-  }
-  .engineering-copy h3{
-    margin-top:1.1rem;
-    font-size:clamp(1.9rem,3.4vw,2.8rem);
-    font-weight:400;
-    line-height:1.04;
-  }
-  .engineering-copy > p{
-    margin-top:1.2rem;
-    color:var(--ink-dim);
-    font-size:.96rem;
-  }
-  .engineering-stats{
-    display:flex;
-    flex-wrap:wrap;
-    gap:.65rem 1rem;
-    margin-top:1.5rem;
-    color:var(--ink-faint);
-    font-family:var(--font-mono);
-    font-size:.68rem;
-    letter-spacing:.04em;
-  }
-  .engineering-stats strong{ color:var(--ink-dim); font-weight:500; }
-  .engineering-copy .case-link{ margin-top:2rem; }
-
-  /* ---------- writings ---------- */
-  .write-row{
-    display:grid;
-    grid-template-columns:minmax(0,1fr) auto;
-    gap:1.5rem 2rem;
-    align-items:start;
-    padding:1.7rem 0;
-    border-top:1px solid var(--line-soft);
-  }
-  .write-row:last-child{ border-bottom:1px solid var(--line-soft); }
-  .write-title{
-    font-family:var(--font-display);
-    font-size:1.24rem;
-    font-weight:400;
-    transition:color .2s ease;
-  }
-  .write-row:hover .write-title{ color:var(--accent-soft); }
-  .write-dek{
-    margin-top:.5rem;
-    color:var(--ink-dim);
-    font-size:0.95rem;
-    max-width:58ch;
-  }
-  .write-meta{
-    font-family:var(--font-mono);
-    font-size:0.72rem;
-    color:var(--ink-faint);
-    text-align:right;
-    white-space:nowrap;
-    padding-top:.25rem;
-  }
-  .write-meta div + div{ margin-top:.3rem; }
-
-  /* ---------- footer ---------- */
-  footer{
-    padding:5rem 0 3.5rem;
-    border-top:1px solid var(--line-soft);
-  }
-  .footer-top{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-end;
-    gap:2rem;
-    flex-wrap:wrap;
-  }
-  footer h2{
-    font-size:clamp(1.8rem, 4vw, 2.8rem);
-    font-weight:400;
-    max-width:14ch;
-  }
-  .footer-links{
-    display:flex;
-    flex-direction:column;
-    gap:.7rem;
-    font-family:var(--font-mono);
-    font-size:0.82rem;
-  }
-  .footer-links a{ color:var(--ink-dim); transition:color .2s ease; }
-  .footer-links a:hover{ color:var(--accent-soft); }
-  .footer-bottom{
-    margin-top:4rem;
-    padding-top:1.6rem;
-    border-top:1px solid var(--line-soft);
-    display:flex;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap:1rem;
-    font-family:var(--font-mono);
-    font-size:0.7rem;
-    color:var(--ink-faint);
-    letter-spacing:0.04em;
-  }
-
-  a:focus-visible, button:focus-visible{
-    outline:2px solid var(--accent);
-    outline-offset:3px;
-  }
-
-  @media (max-width:640px){
-    .ledger-row{ grid-template-columns:2rem 1fr; }
-    .ledger-year{ grid-column:2; text-align:left; padding-top:0; }
-    .write-row{ grid-template-columns:1fr; }
-    .write-meta{ text-align:left; }
-    .nav-links{ display:none; }
-    header.hero{ min-height:72vh; padding:calc(60px + 3rem) 0 5rem; }
-    .engineering-feature{ grid-template-columns:1fr; }
-    .engineering-preview{ min-height:260px; border-right:0; border-bottom:1px solid var(--line); }
-  }
+footer{background:linear-gradient(118deg,transparent 72%,var(--deep) 72% 84%,transparent 84%),var(--scarlet);color:#fff;padding-bottom:56px}
+footer h2{font-size:clamp(34px,5vw,68px);line-height:1.16;padding-right:14%}
+footer ul{list-style:none;padding:0;margin-top:40px;display:flex;flex-wrap:wrap;gap:10px 32px;font-size:20px;font-weight:600}footer ul a{display:inline-block;padding:8px 0;text-decoration-thickness:2px;text-underline-offset:6px}footer p{margin-top:48px}
 </style>
 </head>
 <body>
+<nav id="bar" aria-label="Site"><a href="#top">Bora Güzel</a><a href="#art">Paintings</a><a href="#writings">Writings</a><a href="#portfolio">CAD</a><a href="#projects">Engineering</a><a href="#contact">Contact</a></nav>
 
+<section id="top"><div>
+  <div><h1>Bora<br>Güzel</h1><p>Everything here began with something I wanted to understand. Paintings, words, geometry and engineering, from Vancouver.</p></div>
+  <a class="portal" id="portal" href="cave/"><canvas aria-hidden="true"></canvas><b>Enter the cave</b><span>The same work, as a story you walk through.</span></a>
+</div></section>
 
-<nav class="site-nav">
-  <div class="nav-inner">
-    <div class="nav-name"><img class="nav-mark" src="assets/images/image-01-3e7a210499.png" alt="Bora Guzel logo">Bora Guzel</div>
-    <div class="nav-links">
-      <a href="#art">Paintings</a>
-      <a href="#writings">Writings</a>
-      <a href="#portfolio">CAD</a>
-      <a href="#projects">Engineering</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
-</nav>
+<section id="art" class="up"><h2>Paintings</h2><div class="grid"><a class="s4" href="paintings/respect-is-a-scam/"><img src="assets/images/image-02-4fda0a03d9.jpg" alt="The words Respect Is a Scam over a cityscape with a UFO and an Enjoy Existence sign" ><b>Respect Is a Scam</b><span>Gouache on paper, 2025</span></a><a class="s8" href="paintings/have-you-been-real-before/"><img src="assets/images/image-03-131d26c84e.jpg" alt="Purple hexagonal sunglasses reflecting a green landscape beneath the words Have You Been Real Before" ><b>Have You Been Real Before</b><span>Gouache on paper, 2025</span></a><a class="s4" href="paintings/stop-pretending/"><img src="assets/images/image-04-4c2f16c0c1.jpg" alt="A gray stop sign over a red sunset and blue sea with the word Pretending along the bottom" loading=lazy><b>Stop Pretending</b><span>Gouache on paper, 2025</span></a><a class="s4" href="paintings/ignore-warped-reality/"><img src="assets/images/image-05-5c382f8efb.jpg" alt="A yellow and purple room with a window and a framed sign reading Ignore Warped Reality" loading=lazy><b>Ignore Warped Reality</b><span>Gouache on paper, 2025</span></a><a class="s4" href="paintings/yirmi-dokuz/"><img src="assets/images/image-06-82ff4e70cd.jpg" alt="A colorful bird-like form with the words Turbulent Reality circling the number 29" loading=lazy><b>Yirmi Dokuz</b><span>Gouache on paper, 2025</span></a><a class="s6" href="paintings/waiting-to-live/"><img src="assets/images/image-07-d8cc68e5de.jpg" alt="A blue sky over red and purple ground with the words Waiting to Live" loading=lazy><b>Waiting to Live</b><span>Gouache on paper, 2026</span></a><a class="s6" href="paintings/quatre-sur-cinq/"><img src="assets/images/image-08-ea962642da.jpg" alt="An abstract black, red, and blue composition with yellow brushstrokes" loading=lazy><b>Quatre sur cinq</b><span>Acrylic on paper, 2026</span></a><a class="s4" href="paintings/mental-maze/"><img src="assets/images/image-09-4804fcf0ef.jpg" alt="A diagonal blue composition with a small framed face wearing headphones" loading=lazy><b>Mental Maze</b><span>Acrylic on paper, 2026</span></a><a class="s4" href="paintings/conscious-fish/"><img src="assets/images/image-10-3a5dbb1465.jpg" alt="An abstract orange, black, and blue fish form with white brushstrokes" loading=lazy><b>Conscious Fish</b><span>Acrylic on paper, 2026</span></a><a class="s4" href="paintings/reality-switcher/"><img src="assets/images/image-11-8fc7ed2132.jpg" alt="A colorful hand reaching down over a purple, orange, blue, and green background" loading=lazy><b>Reality Switcher</b><span>Acrylic on paper, 2026</span></a></div></section>
 
-<header class="hero">
-  <div class="wrap hero-inner">
-    <p class="eyebrow">The studio of Bora Guzel</p>
-    <h1 class="hero-title">Everything here began with something <em>I wanted to understand.</em></h1>
-    <p class="hero-sub">Paintings, words, geometry, and engineering.</p>
-    <div class="hero-meta">
-      <span><strong>Based in</strong>: Vancouver, BC</span>
-      <span><strong>Currently</strong>: painting &amp; building</span>
-      <span><strong>Say hi</strong>: admin@boraguzel.com</span>
-    </div>
-  </div>
-  <div class="scroll-cue"><span class="line"></span>Scroll</div>
-</header>
+<section id="writings" class="down"><h2>Writings</h2><div class="two">
+  <a href="writings/waves-that-were-supposed-to-heal-me/"><h3>The Waves That Were Supposed to Heal Me</h3><q>I woke up at 4:50 in the morning. I had a 6:15 ferry to catch.</q><small><u>Keep reading</u><br>Tofino, June 2026</small></a>
+  <a href="writings/zugurt-tesellisi/"><h3 lang="tr">Züğürt Tesellisi</h3><q>My roommate’s alarm wouldn’t rouse a dog. Mine, with its Stuka siren of a tune, turns the last moments of my dream into a battle scene.</q><small><u>Keep reading, in Turkish or English</u><br>Istanbul, August 2020</small></a>
+</div></section>
 
-<main>
-  <section id="art">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Paintings</h2>
-        <p class="section-note">Select a painting to see the work and read the story behind it.</p>
-      </div>
-      <div class="gallery">
-        <div class="plate">
-          <a class="plate-link" href="paintings/respect-is-a-scam/" aria-label="View Respect Is a Scam"></a>
-          <figure><img src="assets/images/image-02-4fda0a03d9.jpg" alt="Painting: the words respect is a scam over a cityscape with a UFO and an enjoy existence sign"></figure>
-          <figcaption>
-            <span class="plate-title"><span class="plate-no">Pl. 01</span>Respect Is a Scam</span>
-          </figcaption>
-        </div>
-        <div class="plate">
-          <a class="plate-link" href="paintings/have-you-been-real-before/" aria-label="View Have You Been Real Before"></a>
-          <figure><img src="assets/images/image-03-131d26c84e.jpg" alt="Painting: two purple hexagon shaped sunglasses reflecting a green landscape, with the line have you been real before written across the sky"></figure>
-          <figcaption>
-            <span class="plate-title"><span class="plate-no">Pl. 02</span>Have You Been Real Before</span>
-          </figcaption>
-        </div>
-        <div class="plate">
-          <a class="plate-link" href="paintings/stop-pretending/" aria-label="View Stop Pretending"></a>
-          <figure><img src="assets/images/image-04-4c2f16c0c1.jpg" alt="Painting: a gray stop sign over a red sunset and blue sea, with the word pretending written along the bottom"></figure>
-          <figcaption>
-            <span class="plate-title"><span class="plate-no">Pl. 03</span>Stop Pretending</span>
-          </figcaption>
-        </div>
-        <div class="plate">
-          <a class="plate-link" href="paintings/ignore-warped-reality/" aria-label="View Ignore Warped Reality"></a>
-          <figure><img src="assets/images/image-05-5c382f8efb.jpg" alt="Painting: a yellow and purple room with a window and a framed sign reading ignore warped reality"></figure>
-          <figcaption>
-            <span class="plate-title"><span class="plate-no">Pl. 04</span>Ignore Warped Reality</span>
-          </figcaption>
-        </div>
-        <div class="plate">
-          <a class="plate-link" href="paintings/yirmi-dokuz/" aria-label="View Yirmi Dokuz"></a>
-          <figure><img src="assets/images/image-06-82ff4e70cd.jpg" alt="Painting: a colorful bird like form on green with the words turbulent reality circling the number 29 in a yellow disc"></figure>
-          <figcaption>
-            <span class="plate-title"><span class="plate-no">Pl. 05</span>Yirmi Dokuz</span>
-          </figcaption>
-        </div>
-        <div class="plate">
-          <a class="plate-link" href="paintings/waiting-to-live/" aria-label="View Waiting to Live"></a>
-          <figure><img src="assets/images/image-07-d8cc68e5de.jpg" alt="Painting: a blue sky over red and purple ground, with the words waiting to live"></figure>
-          <figcaption>
-            <span class="plate-title"><span class="plate-no">Pl. 06</span>Waiting to Live</span>
-          </figcaption>
-        </div>
-        <div class="plate">
-          <a class="plate-link" href="paintings/quatre-sur-cinq/" aria-label="View Quatre sur cinq"></a>
-          <figure><img src="assets/images/image-08-ea962642da.jpg" alt="Painting: an abstract black, red and blue composition with yellow brush strokes, signed Tilki"></figure>
-          <figcaption>
-            <span class="plate-title"><span class="plate-no">Pl. 07</span>Quatre sur cinq</span>
-          </figcaption>
-        </div>
-        <div class="plate">
-          <a class="plate-link" href="paintings/mental-maze/" aria-label="View Mental Maze"></a>
-          <figure><img src="assets/images/image-09-4804fcf0ef.jpg" alt="Painting: a diagonal blue composition with a small framed face wearing headphones inside it"></figure>
-          <figcaption>
-            <span class="plate-title"><span class="plate-no">Pl. 08</span>Mental Maze</span>
-          </figcaption>
-        </div>
-        <div class="plate">
-          <a class="plate-link" href="paintings/conscious-fish/" aria-label="View Conscious Fish"></a>
-          <figure><img src="assets/images/image-10-3a5dbb1465.jpg" alt="Painting: an abstract orange, black and blue fish form with white brush strokes"></figure>
-          <figcaption>
-            <span class="plate-title"><span class="plate-no">Pl. 09</span>Conscious Fish</span>
-          </figcaption>
-        </div>
-        <div class="plate">
-          <a class="plate-link" href="paintings/reality-switcher/" aria-label="View Reality Switcher"></a>
-          <figure><img src="assets/images/image-11-8fc7ed2132.jpg" alt="Painting: a purple, orange, blue and green background with a single colorful hand reaching down, signed Tilki"></figure>
-          <figcaption>
-            <span class="plate-title"><span class="plate-no">Pl. 10</span>Reality Switcher</span>
-          </figcaption>
-        </div>
-      </div>
-    </div>
-  </section>
+<section id="portfolio" class="up"><h2>CAD</h2><div class="grid"><figure class="s7 helmet"><div><img src="assets/images/cad/helmet.webp" alt="Aerodynamic helmet" loading="lazy"></div><figcaption><h3>Aerodynamic helmet</h3><p>A motorsport helmet built around smooth contours and detailed surface work. <i>SolidWorks</i></p></figcaption></figure><figure class="s5 bottle"><div><img src="assets/images/cad/bottle.webp" alt="The Bottle" loading="lazy"></div><figcaption><h3>The Bottle</h3><p>Diamond grips, cyan highlights, and a 21 for Vector Racing, a team I helped found. <i>SolidWorks</i></p></figcaption></figure><figure class="s7 board"><div><img src="assets/images/cad/board.webp" alt="The Board" loading="lazy"></div><figcaption><h3>The Board</h3><p>A skateboard modelled from scratch, deck to trucks to wheels. <i>SolidWorks</i></p></figcaption></figure><figure class="s5 capsule"><div><img src="assets/images/cad/capsule.webp" alt="Dragon crew capsule" loading="lazy"></div><figcaption><h3>Dragon crew capsule</h3><p>Reverse engineered from reference photos, as a tribute to SpaceX. <i>SolidWorks</i></p></figcaption></figure><figure class="s7 bungalow"><div><img src="assets/images/cad/bungalow.webp" alt="Wooden bungalow" loading="lazy"></div><figcaption><h3>Wooden bungalow</h3><p>Plans and elevations for a compact, simple house. <i>AutoCAD</i></p></figcaption></figure><figure class="s5 cfd"><div><img src="assets/images/cad/cfd.webp" alt="Wind over a development" loading="lazy"></div><figcaption><h3>Wind over a development</h3><p>Velocity contours from a site-wide airflow study. <i>Ansys Fluent</i></p></figcaption></figure></div></section>
 
-  <section id="writings">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Writings</h2>
-        <p class="section-note">Scenes, machines, and the thoughts that stay with me.</p>
-      </div>
-      <div class="write-list">
-        <a class="write-row" href="writings/waves-that-were-supposed-to-heal-me/">
-          <div>
-            <div class="write-title">The Waves That Were Supposed to Heal Me</div>
-            <p class="write-dek">A flat tire, a solo drive to Tofino, the Pacific, and the uncomfortable discovery that getting what you wanted might not be enough.</p>
-          </div>
-          <div class="write-meta"><div>22 Jun 2026</div><div>English</div></div>
-        </a>
-        <a class="write-row" href="writings/zugurt-tesellisi/">
-          <div>
-            <div class="write-title" lang="tr">Züğürt Tesellisi</div>
-            <p class="write-dek">A long ride across Istanbul, a helmet on my lap, and an empty kart track at the other end. Read in Turkish or English.</p>
-          </div>
-          <div class="write-meta"><div>19 Aug 2020</div><div>TR / EN</div></div>
-        </a>
-      </div>
-    </div>
-  </section>
+<section id="projects" class="down"><h2>Engineering</h2>
+  <a class="job first" href="engineering/competitive-racing-circuit/" style="display:block">
+    <svg class="lap" viewBox="0 0 1040 440" role="img" aria-label="Plan of the 5,037 metre circuit with a car lapping it"><path d="M26 28 Q20 29 20 41 Q20 53 25 64.5 Q30 76 35.5 86 Q41 96 49 104 Q57 112 71.5 112.5 Q86 113 101 113 Q116 113 128.5 116.5 Q141 120 149 128 Q157 136 166.5 143 Q176 150 184 158 Q192 166 202 172 Q212 178 220.5 178 Q229 178 223 168 Q217 158 209 149.5 Q201 141 199 131 Q197 121 206.5 113.5 Q216 106 230.5 105.5 Q245 105 260.5 105 Q276 105 291 105 Q306 105 320.5 106.5 Q335 108 344.5 114.5 Q354 121 361 131 Q368 141 372 153.5 Q376 166 380.5 178 Q385 190 393 198.5 Q401 207 412.5 212.5 Q424 218 438 218 Q452 218 464.5 214 Q477 210 486.5 204 Q496 198 506.5 192 Q517 186 530.5 184 Q544 182 554.5 188 Q565 194 574.5 200 Q584 206 593 213 Q602 220 612 226 Q622 232 630.5 239.5 Q639 247 649 253.5 Q659 260 668 266.5 Q677 273 686 279.5 Q695 286 704.5 292.5 Q714 299 723 306 Q732 313 742 319.5 Q752 326 761 333 Q770 340 780 346 Q790 352 798.5 359.5 Q807 367 817 373 Q827 379 836.5 385.5 Q846 392 855.5 398.5 Q865 405 877.5 409 Q890 413 904.5 413 Q919 413 932.5 410 Q946 407 957 402 Q968 397 976.5 389.5 Q985 382 994 375 Q1003 368 1011.5 360 Q1020 352 1019 341 Q1018 330 1011 321 Q1004 312 996 303.5 Q988 295 981.5 285.5 Q975 276 974 266.5 Q973 257 983 250.5 Q993 244 990.5 230.5 Q988 217 985.5 202.5 Q983 188 980.5 174.5 Q978 161 976 147 Q974 133 971.5 119 Q969 105 966 91.5 Q963 78 954.5 69.5 Q946 61 933 59 Q920 57 909.5 62.5 Q899 68 888 73.5 Q877 79 867 85.5 Q857 92 847.5 99.5 Q838 107 835 119.5 Q832 132 836 145 Q840 158 846 168 Q852 178 857.5 189 Q863 200 863 210.5 Q863 221 853 227.5 Q843 234 828 234 Q813 234 798.5 232 Q784 230 772 225.5 Q760 221 751 213 Q742 205 733 196 Q724 187 718.5 175.5 Q713 164 707 153 Q701 142 694.5 131.5 Q688 121 681.5 110 Q675 99 668 89 Q661 79 652 70 Q643 61 632 54 Q621 47 609.5 41.5 Q598 36 585.5 32.5 Q573 29 558.5 28 Q544 27 529 27 Q514 27 498.5 27 Q483 27 468 27 Q453 27 438 27 Q423 27 408 27 Q393 27 378 27 Q363 27 348 27 Q333 27 318 27 Q303 27 288 27 Q273 27 258 27 Q243 27 228 27 Q213 27 198 27 Q183 27 168 27 Q153 27 138 27 Q123 27 108 27 Q93 27 78 27 Q63 27 47.5 27 Q32 27 26 28Z" fill="none" stroke="#0b5a41" stroke-width="30" stroke-linejoin="round"/><path id="lap" d="M26 28 Q20 29 20 41 Q20 53 25 64.5 Q30 76 35.5 86 Q41 96 49 104 Q57 112 71.5 112.5 Q86 113 101 113 Q116 113 128.5 116.5 Q141 120 149 128 Q157 136 166.5 143 Q176 150 184 158 Q192 166 202 172 Q212 178 220.5 178 Q229 178 223 168 Q217 158 209 149.5 Q201 141 199 131 Q197 121 206.5 113.5 Q216 106 230.5 105.5 Q245 105 260.5 105 Q276 105 291 105 Q306 105 320.5 106.5 Q335 108 344.5 114.5 Q354 121 361 131 Q368 141 372 153.5 Q376 166 380.5 178 Q385 190 393 198.5 Q401 207 412.5 212.5 Q424 218 438 218 Q452 218 464.5 214 Q477 210 486.5 204 Q496 198 506.5 192 Q517 186 530.5 184 Q544 182 554.5 188 Q565 194 574.5 200 Q584 206 593 213 Q602 220 612 226 Q622 232 630.5 239.5 Q639 247 649 253.5 Q659 260 668 266.5 Q677 273 686 279.5 Q695 286 704.5 292.5 Q714 299 723 306 Q732 313 742 319.5 Q752 326 761 333 Q770 340 780 346 Q790 352 798.5 359.5 Q807 367 817 373 Q827 379 836.5 385.5 Q846 392 855.5 398.5 Q865 405 877.5 409 Q890 413 904.5 413 Q919 413 932.5 410 Q946 407 957 402 Q968 397 976.5 389.5 Q985 382 994 375 Q1003 368 1011.5 360 Q1020 352 1019 341 Q1018 330 1011 321 Q1004 312 996 303.5 Q988 295 981.5 285.5 Q975 276 974 266.5 Q973 257 983 250.5 Q993 244 990.5 230.5 Q988 217 985.5 202.5 Q983 188 980.5 174.5 Q978 161 976 147 Q974 133 971.5 119 Q969 105 966 91.5 Q963 78 954.5 69.5 Q946 61 933 59 Q920 57 909.5 62.5 Q899 68 888 73.5 Q877 79 867 85.5 Q857 92 847.5 99.5 Q838 107 835 119.5 Q832 132 836 145 Q840 158 846 168 Q852 178 857.5 189 Q863 200 863 210.5 Q863 221 853 227.5 Q843 234 828 234 Q813 234 798.5 232 Q784 230 772 225.5 Q760 221 751 213 Q742 205 733 196 Q724 187 718.5 175.5 Q713 164 707 153 Q701 142 694.5 131.5 Q688 121 681.5 110 Q675 99 668 89 Q661 79 652 70 Q643 61 632 54 Q621 47 609.5 41.5 Q598 36 585.5 32.5 Q573 29 558.5 28 Q544 27 529 27 Q514 27 498.5 27 Q483 27 468 27 Q453 27 438 27 Q423 27 408 27 Q393 27 378 27 Q363 27 348 27 Q333 27 318 27 Q303 27 288 27 Q273 27 258 27 Q243 27 228 27 Q213 27 198 27 Q183 27 168 27 Q153 27 138 27 Q123 27 108 27 Q93 27 78 27 Q63 27 47.5 27 Q32 27 26 28Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path id="tail" d="M26 28 Q20 29 20 41 Q20 53 25 64.5 Q30 76 35.5 86 Q41 96 49 104 Q57 112 71.5 112.5 Q86 113 101 113 Q116 113 128.5 116.5 Q141 120 149 128 Q157 136 166.5 143 Q176 150 184 158 Q192 166 202 172 Q212 178 220.5 178 Q229 178 223 168 Q217 158 209 149.5 Q201 141 199 131 Q197 121 206.5 113.5 Q216 106 230.5 105.5 Q245 105 260.5 105 Q276 105 291 105 Q306 105 320.5 106.5 Q335 108 344.5 114.5 Q354 121 361 131 Q368 141 372 153.5 Q376 166 380.5 178 Q385 190 393 198.5 Q401 207 412.5 212.5 Q424 218 438 218 Q452 218 464.5 214 Q477 210 486.5 204 Q496 198 506.5 192 Q517 186 530.5 184 Q544 182 554.5 188 Q565 194 574.5 200 Q584 206 593 213 Q602 220 612 226 Q622 232 630.5 239.5 Q639 247 649 253.5 Q659 260 668 266.5 Q677 273 686 279.5 Q695 286 704.5 292.5 Q714 299 723 306 Q732 313 742 319.5 Q752 326 761 333 Q770 340 780 346 Q790 352 798.5 359.5 Q807 367 817 373 Q827 379 836.5 385.5 Q846 392 855.5 398.5 Q865 405 877.5 409 Q890 413 904.5 413 Q919 413 932.5 410 Q946 407 957 402 Q968 397 976.5 389.5 Q985 382 994 375 Q1003 368 1011.5 360 Q1020 352 1019 341 Q1018 330 1011 321 Q1004 312 996 303.5 Q988 295 981.5 285.5 Q975 276 974 266.5 Q973 257 983 250.5 Q993 244 990.5 230.5 Q988 217 985.5 202.5 Q983 188 980.5 174.5 Q978 161 976 147 Q974 133 971.5 119 Q969 105 966 91.5 Q963 78 954.5 69.5 Q946 61 933 59 Q920 57 909.5 62.5 Q899 68 888 73.5 Q877 79 867 85.5 Q857 92 847.5 99.5 Q838 107 835 119.5 Q832 132 836 145 Q840 158 846 168 Q852 178 857.5 189 Q863 200 863 210.5 Q863 221 853 227.5 Q843 234 828 234 Q813 234 798.5 232 Q784 230 772 225.5 Q760 221 751 213 Q742 205 733 196 Q724 187 718.5 175.5 Q713 164 707 153 Q701 142 694.5 131.5 Q688 121 681.5 110 Q675 99 668 89 Q661 79 652 70 Q643 61 632 54 Q621 47 609.5 41.5 Q598 36 585.5 32.5 Q573 29 558.5 28 Q544 27 529 27 Q514 27 498.5 27 Q483 27 468 27 Q453 27 438 27 Q423 27 408 27 Q393 27 378 27 Q363 27 348 27 Q333 27 318 27 Q303 27 288 27 Q273 27 258 27 Q243 27 228 27 Q213 27 198 27 Q183 27 168 27 Q153 27 138 27 Q123 27 108 27 Q93 27 78 27 Q63 27 47.5 27 Q32 27 26 28Z" fill="none" stroke="#ff3040" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 9999"/><circle id="car" r="11" fill="#ff3040" stroke="#fff" stroke-width="4" cx="100" cy="46"/></svg>
+    <div class="job" style="padding-bottom:0;align-items:end"><div><h3>A competitive racing circuit</h3><p>From the sporting brief to speed, crossfall, runoff and pavement. Senior design project, 2019.</p></div><dl><div><dt>lap</dt><dd>5,037 m</dd></div><div><dt>turns</dt><dd>17</dd></div><div><dt>main straight</dt><dd>900 m</dd></div></dl></div>
+  </a>
+  <a class="job" href="engineering/underground-car-park-cfd/"><div class="pic"><img src="assets/images/engineering/carpark/velocity-b3.webp" alt="Air speed at head height in the car park" loading="lazy"></div><div><h3>Underground car park ventilation and smoke control</h3><p>A three-level study that traced a ventilation failure back to where the air was supplied and extracted. 2021.</p><dl><div><dt>jet fans</dt><dd>59</dd></div><div><dt>elements</dt><dd>22.57M</dd></div><div><dt>fire cases</dt><dd>3</dd></div></dl></div></a>
+  <a class="job" href="engineering/wind-load-pedestrian-comfort/"><div class="pic"><img src="assets/images/cad/wind.webp" alt="Wind pressure across a development" loading="lazy"></div><div><h3>Wind load and pedestrian comfort</h3><p>Eight wind directions turned into a facade pressure envelope and a priority map for the people below. 2022.</p><dl><div><dt>directions</dt><dd>8</dd></div><div><dt>cells</dt><dd>40M</dd></div><div><dt>comfort zones</dt><dd>17</dd></div></dl></div></a>
+</section>
 
-  <section id="portfolio">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>CAD</h2>
-        <p class="section-note">Six CAD and simulation projects: motorsport concepts, a SpaceX tribute, and architectural drafting. Modeled in SolidWorks and AutoCAD, simulated in ANSYS.</p>
-        <span class="section-index">06 selected</span>
-      </div>
-      <div class="case-grid">
-        <div class="case-card">
-          <div class="case-thumb"><img src="assets/images/image-12-5ae1a78f13.jpg" alt="Aerodynamic racing helmet concept, rear view with number 21"></div>
-          <div class="case-body">
-            <div class="case-meta"><span>Concept design</span><span>SolidWorks</span></div>
-            <h3>Aerodynamic Helmet Concept</h3>
-            <p>A motorsport-inspired helmet modeled in SolidWorks, built around smooth aerodynamic contours and detailed surface work, a study in blending performance with style.</p>
-          </div>
-        </div>
-        <div class="case-card">
-          <div class="case-thumb"><img src="assets/images/image-13-1a5163772b.jpg" alt="3D model of a Dragon-style crew capsule set against Earth"></div>
-          <div class="case-body">
-            <div class="case-meta"><span>Reverse engineering</span><span>SolidWorks</span></div>
-            <h3>Dragon Crew Capsule</h3>
-            <p>Built from reference photos using a visual reverse-engineering approach, this SolidWorks model captures the capsule's aerodynamic form and structural detail, a tribute to SpaceX's spacecraft.</p>
-          </div>
-        </div>
-        <div class="case-card">
-          <div class="case-thumb"><img src="assets/images/image-14-370d70f50a.jpg" alt="Custom skateboard deck and trucks, rendered in pastel tones"></div>
-          <div class="case-body">
-            <div class="case-meta"><span>Product design</span><span>SolidWorks</span></div>
-            <h3>The Board</h3>
-            <p>A custom skateboard assembly modeled entirely from scratch. Pastel tones and wood textures keep it playful and clean, while a Banksy quote on the grip tape adds a rebellious touch.</p>
-          </div>
-        </div>
-        <div class="case-card">
-          <div class="case-thumb"><img src="assets/images/image-15-2f22d18306.jpg" alt="Sculptural water bottle design with cyan diamond-pattern grips"></div>
-          <div class="case-body">
-            <div class="case-meta"><span>Product design</span><span>SolidWorks</span></div>
-            <h3>The Bottle</h3>
-            <p>Smooth, sculptural lines meet bold diamond-pattern grips and glowing cyan highlights. The number 21 is a quiet nod to Vector Racing, a team I helped found.</p>
-          </div>
-        </div>
-        <div class="case-card">
-          <div class="case-thumb"><img src="assets/images/image-16-8d89611e7a.jpg" alt="AutoCAD elevation drawings of a wooden bungalow"></div>
-          <div class="case-body">
-            <div class="case-meta"><span>Architectural drafting</span><span>AutoCAD</span></div>
-            <h3>Wooden Bungalow</h3>
-            <p>A compact bungalow drafted in AutoCAD with detailed floor plans and elevations, designed with functionality and simplicity in mind.</p>
-          </div>
-        </div>
-        <div class="case-card">
-          <div class="case-thumb"><img src="assets/images/image-17-34b795f212.jpg" alt="Colorful CFD velocity contour simulation"></div>
-          <div class="case-body">
-            <div class="case-meta"><span>Simulation</span><span>ANSYS Fluent</span></div>
-            <h3>CFD Analysis</h3>
-            <p>Velocity contours and CO&#8322; dispersion studies for a land development and an underground car park fire scenario, simulating wind loads, flow behavior, and jet-fan performance.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Engineering</h2>
-        <p class="section-note">The decisions, calculations, and lessons behind selected engineering work.</p>
-      </div>
-      <div class="engineering-list">
-        <a class="engineering-feature" href="engineering/competitive-racing-circuit/">
-          <div class="engineering-preview" data-label="PLAN 01">
-            <img src="assets/images/engineering/adanaring-track-plan.png" alt="AutoCAD plan of the 17-turn AdanaRing racing circuit">
-          </div>
-          <div class="engineering-copy">
-            <div class="case-meta"><span>Senior design</span><span>Civil engineering</span><span>2019</span></div>
-            <h3>Planning and Design of a Competitive Racing Circuit</h3>
-            <p>A 5,037 m circuit concept developed from the sporting brief through speed, crossfall, runoff, and pavement decisions.</p>
-            <div class="engineering-stats">
-              <span><strong>17</strong> turns</span>
-              <span><strong>3</strong> sectors</span>
-              <span><strong>900 m</strong> main straight</span>
-            </div>
-            <span class="case-link">Follow the decision path <span class="arrow">→</span></span>
-          </div>
-        </a>
-
-        <a class="engineering-feature" href="engineering/underground-car-park-cfd/">
-          <div class="engineering-preview" data-label="CFD 02">
-            <img src="assets/images/engineering/carpark/velocity-b3.webp" alt="ANSYS Fluent velocity contour at human height on Level B3 of an underground car park">
-          </div>
-          <div class="engineering-copy">
-            <div class="case-meta"><span>CFD engineering</span><span>Smoke control</span><span>2021</span></div>
-            <h3>Underground Car Park Ventilation and Smoke Control</h3>
-            <p>A three-level CFD study that traced a ventilation failure from colourful local flow paths back to an uneven supply-and-extract strategy.</p>
-            <div class="engineering-stats">
-              <span><strong>59</strong> jet fans</span>
-              <span><strong>22.57M</strong> elements</span>
-              <span><strong>3</strong> fire cases</span>
-            </div>
-            <span class="case-link">Follow the decision path <span class="arrow">→</span></span>
-          </div>
-        </a>
-
-        <a class="engineering-feature" href="engineering/wind-load-pedestrian-comfort/">
-          <div class="engineering-preview" data-label="WIND 03">
-            <img src="assets/images/engineering/wind/hero.webp" alt="Three-dimensional CFD overview of an anonymized urban development under wind loading">
-          </div>
-          <div class="engineering-copy">
-            <div class="case-meta"><span>CFD engineering</span><span>Wind comfort</span><span>2022</span></div>
-            <h3>Wind Load and Pedestrian Comfort Assessment</h3>
-            <p>Eight directional wind cases turned one urban CFD model into a facade pressure envelope and a priority map for pedestrian comfort.</p>
-            <div class="engineering-stats">
-              <span><strong>8</strong> directions</span>
-              <span><strong>40M</strong> cells</span>
-              <span><strong>17</strong> comfort zones</span>
-            </div>
-            <span class="case-link">Follow the decision path <span class="arrow">→</span></span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer id="contact">
-  <div class="wrap">
-    <div class="footer-top">
-      <h2>Let's talk about a project, a piece, or an idea.</h2>
-      <div class="footer-links">
-        <a href="mailto:admin@boraguzel.com">admin@boraguzel.com</a>
-        <a href="https://boraguzel.wordpress.com/" target="_blank" rel="noopener">Writing archive ↗</a>
-        <a href="#">Instagram ↗</a>
-        <a href="#">GitHub ↗</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Bora Guzel</span>
-      <span>Built as a personal site, edited by hand</span>
-    </div>
-  </div>
-</footer>
+<footer id="contact" class="up"><h2>Let’s talk about a project, a piece, or an idea.</h2>
+  <ul><li><a href="mailto:admin@boraguzel.com">admin@boraguzel.com</a></li><li><a href="https://www.instagram.com/boraguzel/">Instagram</a></li><li><a href="https://github.com/boraguzel">GitHub</a></li><li><a href="https://boraguzel.wordpress.com/">Writing archive</a></li></ul>
+  <p>© 2026 Bora Güzel</p></footer>
 
 <script>
-  (function(){
-    var links = document.querySelectorAll('.nav-links a');
-    var sections = Array.prototype.map.call(links, function(a){
-      return document.querySelector(a.getAttribute('href'));
-    }).filter(Boolean);
-
-    if(!('IntersectionObserver' in window) || sections.length === 0) return;
-
-    var byId = {};
-    links.forEach(function(a){ byId[a.getAttribute('href').slice(1)] = a; });
-
-    var observer = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        var link = byId[entry.target.id];
-        if(!link) return;
-        if(entry.isIntersecting){
-          links.forEach(function(l){ l.classList.remove('is-active'); });
-          link.classList.add('is-active');
-        }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-
-    sections.forEach(function(s){ observer.observe(s); });
-  })();
+{ // bar takes the colour of the section under it
+const bar=document.getElementById('bar'),secs=[...document.querySelectorAll('section,footer')],links=[...bar.querySelectorAll('a')];
+const tint=()=>{const cut=parseFloat(getComputedStyle(document.getElementById('art')).marginTop)||0;let s=secs[0];for(const x of secs)if(x.getBoundingClientRect().top-cut*.5<60)s=x;if(bar.dataset.s!==s.id){bar.dataset.s=s.id;links.forEach((a,i)=>a.classList.toggle('on',i>0&&a.hash==='#'+s.id))}};
+addEventListener('scroll',tint,{passive:true});addEventListener('resize',tint);tint();
+// one car, one lap, slower where the track bends
+const p=document.getElementById('lap'),tail=document.getElementById('tail'),car=document.getElementById('car'),L=p.getTotalLength();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let s=0,v=.1,last=0,on=false;const at=x=>p.getPointAtLength((x%L+L)%L);
+ const run=t=>{if(!on)return;const dt=Math.min(40,t-last||16);last=t;const a=at(s),b=at(s+22),c=at(s+44);let k=Math.abs(Math.atan2(c.y-b.y,c.x-b.x)-Math.atan2(b.y-a.y,b.x-a.x));k=Math.min(k,6.2832-k);const want=.34/(1+k*5);v+=(want-v)*(want<v?.09:.022);s=(s+v*dt)%L;car.setAttribute('cx',a.x);car.setAttribute('cy',a.y);
+  const n=Math.min(90,s);tail.setAttribute('stroke-dasharray','0 '+(s-n)+' '+n+' 9999');requestAnimationFrame(run)};
+ new IntersectionObserver(e=>{const w=on;on=e[0].isIntersecting;if(on&&!w){last=0;requestAnimationFrame(run)}}).observe(p)}}
 </script>
-
+<script>
+/* The portal: stone rings falling away to a firelit wall. Clicking it dives through them into /cave/ */
+(function(){
+  var link=document.getElementById('portal'); if(!link) return;
+  var cv=link.querySelector('canvas'), g=cv.getContext('2d'); if(!g) return;
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches, N=7, mx=0, my=0, sx=0, sy=0, seen=true, diving=false;
+  function rough(a,k){ return 1+.055*Math.sin(a*3+k*1.7)+.04*Math.sin(a*5-k*2.3)+.028*Math.sin(a*9+k*4.1)+.014*Math.sin(a*17+k*7); }
+  function loop(c,x,y,r,k,rev){ for(var i=0;i<=90;i++){ var a=(rev?-1:1)*i/90*6.28319, q=r*rough(a,k); c[i?'lineTo':'moveTo'](x+Math.cos(a)*q*.94,y+Math.sin(a)*q*1.03); } c.closePath(); }
+  // shadows that drift across the wall: circuit, helmet, board, towers. Unit size, centred.
+  var lap=[[-.5,.2],[.02,.2],[.12,.12],[.2,-.01],[.3,0],[.28,.1],[.36,.17],[.42,.12],[.45,-.02],[.47,-.13],[.36,-.18],[.03,.04],[-.08,.01],[-.13,.04],[-.18,.12],[-.31,.12],[-.36,.08],[-.46,.13]];
+  var shapes=[
+    function(c){ c.beginPath(); lap.forEach(function(p,i){ c[i?'lineTo':'moveTo'](p[0],-p[1]); }); c.closePath(); c.lineWidth=.045; c.lineJoin='round'; c.stroke(); },
+    function(c){ c.beginPath(); c.arc(0,0,.3,2.6,6.5); c.lineTo(.12,.02); c.lineTo(.12,.12); c.lineTo(.34,.14); c.quadraticCurveTo(.28,.3,.05,.3); c.lineTo(-.2,.28); c.closePath(); c.fill(); },
+    function(c){ c.save(); c.rotate(-.4); c.beginPath(); c.moveTo(-.46,-.1); c.quadraticCurveTo(-.38,0,-.28,0); c.lineTo(.28,0); c.quadraticCurveTo(.38,0,.46,-.1); c.lineWidth=.05; c.lineCap='round'; c.stroke(); [-.25,.25].forEach(function(x){ c.beginPath(); c.arc(x,.09,.055,0,7); c.fill(); }); c.restore(); },
+    function(c){ [[-.3,.35],[-.1,.62],[.1,.42],[.28,.54]].forEach(function(b){ c.fillRect(b[0]-.07,.3-b[1],.14,b[1]); }); c.fillRect(-.42,.3,.84,.03); }
+  ];
+  function draw(c,x,y,R,t,z,full){
+    var fl=calm?1:.93+.05*Math.sin(t*9.1)*Math.sin(t*5.3)+.03*Math.sin(t*23), depth=N*.34, wall=R/(1+Math.max(.02,depth+.35-z));
+    var px=function(d){ return x+sx*R*.13*(1-1/(1+Math.max(0,d-z))); }, py=function(d){ return y+sy*R*.13*(1-1/(1+Math.max(0,d-z))); };
+    var X=px(depth), Y=py(depth), w=wall*1.25;
+    c.save(); c.beginPath(); full&&z>depth-.4 ? c.rect(-9,-9,9e3,9e3) : c.arc(X,Y,w,0,7); c.clip();
+    var f=c.createRadialGradient(X,Y-w*.1,0,X,Y,w*1.05); f.addColorStop(0,'rgb('+(255*fl|0)+','+(190*fl|0)+',96)'); f.addColorStop(.55,'rgb('+(214*fl|0)+','+(120*fl|0)+',45)'); f.addColorStop(1,'#4a1c0a'); c.fillStyle=f; c.fillRect(X-w*9,Y-w*9,w*18,w*18);
+    c.fillStyle=c.strokeStyle='rgba(38,10,3,.9)';
+    var T=calm?.5:t/6.5, n=Math.floor(T), u=T-n, s=w*.95; c.save(); c.translate(X+(u-.5)*w*2.9,Y-w*.12+(calm?0:Math.sin(t*2)*w*.012)); c.scale(s,s); shapes[n%shapes.length](c); c.restore();
+    [-.62,-.3,.04,.37,.68].forEach(function(q,i){ var a=X+q*w, b=Y+w*(.62+(i%2)*.04); c.beginPath(); c.arc(a,b,w*.085,0,7); c.fill(); c.beginPath(); c.ellipse(a,b+w*.27,w*.17,w*.2,0,0,7); c.fill(); });
+    c.restore();
+    for(var i=N-1;i>=0;i--){ var d=i*.34, e=1+d-z; if(e<=.03) continue;
+      var r=R*.80/e, cx=px(d), cy=py(d), out=i===0&&!full ? R*.985 : i===0 ? Math.max(R*.985,R*.985/e) : R*.80/Math.max(.03,1+(i-1)*.34-z)*1.16, k=1-i/N;
+      c.beginPath(); if(full&&(i===0?z>.12:e<.7)) c.rect(-9,-9,9e3,9e3); else loop(c,i?px(d-.34):x,i?py(d-.34):y,out,i===0?9:i-1); loop(c,cx,cy,r,i,true);
+      var q=c.createRadialGradient(cx,cy+r*.25,r*.75,cx,cy,Math.max(out,r*1.3)), v=Math.pow(1-k,1.15)*fl;
+      q.addColorStop(0,'rgb('+(70+165*v|0)+','+(40+78*v|0)+','+(24+22*v|0)+')'); q.addColorStop(1,'rgb('+(26+70*v|0)+','+(19+26*v|0)+','+(13+8*v|0)+')'); c.fillStyle=q; c.fill('evenodd');
+      c.beginPath(); loop(c,cx,cy,r,i); c.lineWidth=Math.max(1,r*.012); c.strokeStyle='rgba(255,'+(168+30*(1-k)|0)+',92,'+(.22+.45*(1-k))*fl+')'; c.stroke(); }
+    if(!calm) for(var j=0;j<16;j++){ var h=(t*(.07+j%5*.016)+j*.618)%1, a2=j*2.4+Math.sin(t*.6+j)*.3, rr=R*(.18+h*.72)*(1+z); c.fillStyle='rgba(255,180,95,'+(1-h)*.8+')'; c.beginPath(); c.arc(x+Math.cos(a2)*rr*.8,y+Math.sin(a2)*rr*.5-h*R*.25,Math.max(.8,R*.008*(1-h*.5)),0,7); c.fill(); }
+  }
+  function fit(){ var p=Math.min(2,devicePixelRatio||1), w=cv.clientWidth; cv.width=cv.height=Math.round(w*p); }
+  function frame(ms){ if(!diving){ if(seen){ sx+=(mx-sx)*.06; sy+=(my-sy)*.06; g.clearRect(0,0,cv.width,cv.height); draw(g,cv.width/2,cv.height/2,cv.width*.47,ms/1000,0,false); } if(!calm) requestAnimationFrame(frame); } }
+  addEventListener('resize',function(){ fit(); if(calm) frame(0); });
+  addEventListener('pointermove',function(e){ var b=cv.getBoundingClientRect(); mx=Math.max(-1,Math.min(1,(e.clientX-b.left-b.width/2)/500)); my=Math.max(-1,Math.min(1,(e.clientY-b.top-b.height/2)/400)); },{passive:true});
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ seen=e[0].isIntersecting; }).observe(cv);
+  link.addEventListener('click',function(e){
+    if(calm||diving||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return; e.preventDefault(); diving=true;
+    var b=cv.getBoundingClientRect(), o=document.createElement('canvas'), c=o.getContext('2d'), p=Math.min(1.5,devicePixelRatio||1), W=innerWidth, H=innerHeight, t0=performance.now(), gone=false; o.id='portal-dive'; o.width=W*p; o.height=H*p; document.body.appendChild(o);
+    var x0=b.left+b.width/2, y0=b.top+b.height/2;
+    (function dive(now){ var u=Math.min(1,(now-t0)/2100), k=u*u*(3-2*u), m=Math.min(1,u*1.6); m=m*m*(3-2*m); sx*=.94; sy*=.94; c.setTransform(p,0,0,p,0,0); c.clearRect(0,0,W,H);
+      draw(c,x0+(W/2-x0)*m,y0+(H/2-y0)*m,b.width*.47*(1+.5*k),now/1000,k*(N*.34+.22),true);
+      if(u>.72){ c.fillStyle='rgba(5,3,2,'+Math.min(1,(u-.72)/.26)+')'; c.fillRect(0,0,W,H); }
+      if(u<1) requestAnimationFrame(dive); else if(!gone){ gone=true; location.href=link.href; } })(t0);
+  });
+  addEventListener('pageshow',function(e){ var o=document.getElementById('portal-dive'); if(e.persisted&&o){ o.remove(); diving=false; requestAnimationFrame(frame); } });
+  fit(); frame(performance.now());
+})();
+</script>
 </body>
 </html>
